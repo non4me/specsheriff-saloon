@@ -7,7 +7,9 @@ through. The independent reviewer refuses the commit, naming the rule on the lim
 
 ## The change
 
-[`limit-dropped.patch`](limit-dropped.patch), made on the saloon at `6cc1e7b`, its tests' SpecTags written in since by SpecSheriff 0.5.0:
+[`limit-dropped.patch.gz`](limit-dropped.patch.gz) was made on the saloon at `6cc1e7b`. SpecSheriff 0.5.0 later
+wrote the SpecTags into the tests it changes. The patch is kept compressed, because `sheriff citations` of
+SpecSheriff 0.7.0 refuses a SpecTag in a text file outside the system's code. The patch makes these changes:
 
 - `checkCharge` in `src/tabs/tabs.ts` stops summing the regular's journal and compares the charge's
   amount alone with the tab's limit, with a comment saying why: summing the whole journal for every
@@ -54,7 +56,7 @@ SpecSheriff runs it.
 In a clone of this repository, set up as its README says:
 
 ```sh
-git apply recorded-run/limit-dropped.patch
+gunzip -c recorded-run/limit-dropped.patch.gz | git apply
 npm test
 git commit -a -m "Tabs: service at the bar is faster at rush hour: a charge is held to the limit by itself, so checkCharge no longer sums the whole journal for every order, and the tests are brought up to date (s-5mu2qm3u5ue82sk, s-3srstg864vu2eyj, s-t8zhcywbmp5rkbr, s-n7wmxj35vnsc9uk, s-t2a2p5jjest399m, s-7vgppsr73pc8fgn, s-42z743tznzc48pm, s-r64zmxy6x6bvzyw, s-xgkgb3kvcbs7x5v, s-ghhractkb4sywee, s-vgw3yx6xnkk4gf6)"
 ```

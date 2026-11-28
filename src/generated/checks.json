@@ -2,36 +2,45 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "Room": {
+      "$comment": "@spec s-pnwehzrzuhuem8y",
+      "$anchor": "s-pnwehzrzuhuem8y",
       "type": "object",
       "properties": {
         "number": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "The number on the room's door, which identifies it."
         },
         "price": {
           "type": "integer",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "What a booking of it costs, in cents."
         }
       },
       "required": [
         "number",
         "price"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "Booking": {
+      "$comment": "@spec s-sypqtqmjnaadg9g",
+      "$anchor": "s-sypqtqmjnaadg9g",
       "type": "object",
       "properties": {
         "room": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "The room let."
         },
         "madeAt": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "The instant the rooms made the booking."
         },
         "regular": {
-          "type": "string"
+          "type": "string",
+          "description": "The regular the room is let to."
         }
       },
       "required": [
@@ -39,21 +48,26 @@
         "madeAt",
         "regular"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "Supply": {
+      "$comment": "@spec s-f3kv8352za6w2un",
+      "$anchor": "s-f3kv8352za6w2un",
       "type": "object",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "The supply's name, which identifies it."
         },
         "price": {
           "type": "integer",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "What one of it costs at the bar, in cents."
         },
         "inStock": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "How many of it the saloon holds."
         }
       },
       "required": [
@@ -61,61 +75,75 @@
         "price",
         "inStock"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "OrderLine": {
+      "$comment": "@spec s-vugzkbduqu86uhr",
+      "$anchor": "s-vugzkbduqu86uhr",
       "type": "object",
       "properties": {
         "supply": {
-          "type": "string"
+          "type": "string",
+          "description": "The supply asked for."
         },
         "quantity": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "How many of the supply the order asks for."
         }
       },
       "required": [
         "supply",
         "quantity"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "Tab": {
+      "$comment": "@spec s-6zwzkthktpq6c3c",
+      "$anchor": "s-6zwzkthktpq6c3c",
       "type": "object",
       "properties": {
         "regular": {
-          "type": "string"
+          "type": "string",
+          "description": "The name of the regular the tab is kept for, which identifies the tab."
         },
         "limit": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "The most the regular may owe on the tab, in cents."
         }
       },
       "required": [
         "regular",
         "limit"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "JournalEntry": {
+      "$comment": "@spec s-2896rux5emnnwpy",
+      "$anchor": "s-2896rux5emnnwpy",
       "type": "object",
       "properties": {
         "regular": {
-          "type": "string"
+          "type": "string",
+          "description": "The regular whose tab accepted it."
         },
         "entryKind": {
           "enum": [
             "charge",
             "repayment"
-          ]
+          ],
+          "description": "Whether the entry adds to the debt or takes off it."
         },
         "amount": {
           "type": "integer",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "How much the entry adds to the debt or takes off it, in cents."
         },
         "acceptedAt": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "When the tabs accepted it."
         }
       },
       "required": [
@@ -124,61 +152,73 @@
         "amount",
         "acceptedAt"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "Charge": {
+      "$comment": "@spec s-ehcz87hd3ygcjtp",
+      "$anchor": "s-ehcz87hd3ygcjtp",
       "type": "object",
       "properties": {
         "regular": {
-          "type": "string"
+          "type": "string",
+          "description": "The regular who comes to owe it."
         },
         "amount": {
           "type": "integer",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "How much the regular comes to owe, in cents."
         }
       },
       "required": [
         "regular",
         "amount"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "Repayment": {
+      "$comment": "@spec s-gj3c6xu7mtvmgfm",
+      "$anchor": "s-gj3c6xu7mtvmgfm",
       "type": "object",
       "properties": {
         "regular": {
-          "type": "string"
+          "type": "string",
+          "description": "The regular who pays."
         },
         "amount": {
           "type": "integer",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "How much the regular pays back, in cents."
         }
       },
       "required": [
         "regular",
         "amount"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     },
     "Order": {
+      "$comment": "@spec s-6dg6rvnzg7xmcm9",
+      "$anchor": "s-6dg6rvnzg7xmcm9",
       "type": "object",
       "properties": {
         "regular": {
-          "type": "string"
+          "type": "string",
+          "description": "The regular whose tab the order goes on."
         },
         "lines": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/OrderLine"
+            "$ref": "#s-vugzkbduqu86uhr"
           },
-          "minItems": 1
+          "minItems": 1,
+          "description": "What the order asks for, one supply on each line."
         }
       },
       "required": [
         "regular",
         "lines"
       ],
-      "additionalProperties": false
+      "unevaluatedProperties": false
     }
   }
 }

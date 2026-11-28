@@ -45,11 +45,12 @@ tabs.putOrderOnTab({ regular: "Doc", lines: [{ supply: "beans", quantity: 5 }] }
 
 | Path | What it holds |
 |---|---|
-| `specs/_guidelines/project.json` | the project's own guidelines: the levels of the domains, and the rules of the stack no symbol carries |
+| `specs/_guidelines/project.json` | the project's own guidelines: the levels of the domains, the rules of the stack no symbol carries, and when the tests run |
 | `specs/contracts/` | the terms the domains share and the rules that hold between them |
-| `specs/stock/`, `specs/tabs/`, `specs/rooms/` | each domain: its header in `00-*.json`, then its rules and data records |
+| `specs/stock/`, `specs/tabs/`, `specs/rooms/` | each domain: its header in `00-*.json`, then its rules, the terms only it uses, and its data records |
 | `specs/tech/` | the technical appendix: the stack, and how each domain is built |
 | `specs/_approvals.jsonl` | the owner's approval of each node |
+| `specs/_archive/` | the approved nodes removed from the specification |
 | `src/` | the code; `src/generated/` holds the types and runtime checks generated from the data records |
 | `test/` | the tests |
 | `recorded-run/` | the recorded run |

@@ -14,7 +14,7 @@
         {
           "location": "tech/rooms/1",
           "sid": "s-nr4w6vmrb664y2c",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The class Rooms",
           "status": "approved",
           "text": "`Rooms` is created with a clock, of the kind `Tabs` is created with (§s-5mu2qm3u5ue82sk), and from the list of rooms the saloon lets, and refuses a list naming one room twice.\n\n`Rooms` offers `book(room, regular, tabs)`, where `room` is a room's number and `regular` a regular's name, and `bookingsOf(room)`, which returns the bookings of that room in the order they were made.\n\n`book` makes the booking from `room`, `regular` and the clock's instant, and checks, in this order: the booking against the runtime check of the Booking; that the room is one the rooms let (§s-xgkgb3kvcbs7x5v); that no booking of the room they keep holds it at that instant (§s-mv5krsy8q6c9vre); and the charge for it, through `tabs.checkCharge`. It refuses at the first check that fails.",

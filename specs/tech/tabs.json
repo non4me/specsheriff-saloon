@@ -14,7 +14,7 @@
         {
           "location": "tech/tabs/1",
           "sid": "s-5mu2qm3u5ue82sk",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The class Tabs",
           "status": "approved",
           "text": "`Tabs` is created with a clock, a function returning the present instant as text in the form `Date.prototype.toISOString` writes, such as `2026-11-01T21:30:00.000Z`. Every journal entry takes its instant from the clock.\n\n`Tabs` offers `open(tab)`, `debtOf(regular)`, `journalOf(regular)`, `repay(repayment)`, `checkCharge(charge)`, `charge(charge)` and `putOrderOnTab(order, stock)`. `journalOf` returns the regular's journal entries in the order the tabs accepted them.\n\n`checkCharge(charge)` refuses what `charge(charge)` would refuse, and changes nothing.\n\n`putOrderOnTab` checks, in this order: the order against the runtime check of the Order; that the tabs keep a tab for its regular (§s-xgkgb3kvcbs7x5v); its lines, through `stock.checkTaking`; and the charge for its price, through `checkCharge`. It refuses at the first check that fails.",
@@ -74,7 +74,7 @@
         {
           "location": "tech/tabs/2",
           "sid": "s-3srstg864vu2eyj",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The limit is compared in one place",
           "status": "approved",
           "text": "`checkCharge` alone compares the regular's debt plus the amount with the tab's limit; `charge` and `putOrderOnTab` call it rather than make that comparison themselves.",

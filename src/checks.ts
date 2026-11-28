@@ -1,3 +1,7 @@
+/**
+ * @spec s-rrvpxyz6pa53sa6
+ * @spec s-hvqpka9xadrdhxp
+ */
 import { Ajv2020 } from "ajv/dist/2020.js";
 import formats from "ajv-formats";
 import checks from "./generated/checks.json" with { type: "json" };
@@ -36,6 +40,8 @@ const RECORD_SIDS: { [name in keyof Records]: string } = {
  */
 const ajv = new Ajv2020({ allErrors: true });
 formats.default(ajv);
+// Ajv resolves a $ref to an $anchor, but its strict mode does not list $anchor among the keywords it knows.
+ajv.addKeyword("$anchor");
 ajv.addSchema(checks, "checks");
 
 /**

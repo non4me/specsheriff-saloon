@@ -4,7 +4,7 @@
   "section": "shared",
   "nodes": [
     {
-      "location": "contracts/shared",
+      "location": "contracts/1",
       "sid": "s-fdvc6czc6cf98r6",
       "kind": "section",
       "title": "What the domains share",
@@ -27,12 +27,12 @@
             {
               "type": "term-relation",
               "from": "s-3z4yxwrxza3a54x",
-              "ratio": "1:0..N"
+              "ratio": "1:0..*"
             },
             {
               "type": "term-relation",
               "from": "s-v5pj2nz366fp7kb",
-              "ratio": "1:0..N"
+              "ratio": "1:0..*"
             }
           ]
         },
@@ -52,12 +52,12 @@
             {
               "type": "term-relation",
               "from": "s-ra9rperf3x35pyx",
-              "ratio": "1:0..N"
+              "ratio": "1:0..*"
             },
             {
               "type": "term-relation",
               "from": "s-8uubskk5bhvvrt4",
-              "ratio": "1:0..N"
+              "ratio": "1:0..*"
             },
             {
               "type": "term-relation",
@@ -77,7 +77,7 @@
             {
               "type": "term-relation",
               "to": "s-wjm4syumf858b4y",
-              "ratio": "0..N:1"
+              "ratio": "0..*:1"
             }
           ]
         },
@@ -92,42 +92,9 @@
             {
               "type": "term-relation",
               "to": "s-wjm4syumf858b4y",
-              "ratio": "0..N:1"
+              "ratio": "0..*:1"
             }
           ]
-        },
-        {
-          "location": "contracts/debt",
-          "sid": "s-r64zmxy6x6bvzyw",
-          "kind": "term",
-          "title": "debt",
-          "status": "approved",
-          "text": "What a regular owes on their tab: the sum of the charges on its journal less the sum of the repayments on it.",
-          "refs": [
-            {
-              "type": "term-relation",
-              "to": "s-wjm4syumf858b4y",
-              "ratio": "1:1"
-            },
-            {
-              "type": "cites",
-              "from": "s-7vgppsr73pc8fgn"
-            },
-            {
-              "type": "implements",
-              "from": "s-5mu2qm3u5ue82sk"
-            }
-          ],
-          "meta": {
-            "code": [
-              {
-                "file": "src/tabs/tabs.ts"
-              }
-            ],
-            "tests": [
-              "test/tabs.test.ts::@spec s-r64zmxy6x6bvzyw reads a regular's debt off the journal: its charges less its repayments"
-            ]
-          }
         },
         {
           "location": "contracts/supply",
@@ -140,7 +107,7 @@
             {
               "type": "term-relation",
               "from": "s-3z4yxwrxza3a54x",
-              "ratio": "1..N:0..N"
+              "ratio": "1..*:0..*"
             }
           ]
         },
@@ -155,68 +122,19 @@
             {
               "type": "term-relation",
               "to": "s-kn467afdcxgnk6b",
-              "ratio": "0..N:1"
+              "ratio": "0..*:1"
             },
             {
               "type": "term-relation",
               "to": "s-yugc2934vgzhc6a",
-              "ratio": "0..N:1..N"
+              "ratio": "0..*:1..*"
             }
           ]
         },
         {
-          "location": "contracts/room",
-          "sid": "s-wundmhpyzehe2f2",
-          "kind": "term",
-          "title": "room",
-          "status": "approved",
-          "text": "A bedroom upstairs that the saloon lets.",
-          "refs": [
-            {
-              "type": "term-relation",
-              "from": "s-v5pj2nz366fp7kb",
-              "ratio": "1:0..N"
-            }
-          ]
-        },
-        {
-          "location": "contracts/booking",
-          "sid": "s-v5pj2nz366fp7kb",
-          "kind": "term",
-          "title": "booking",
-          "status": "approved",
-          "text": "The letting of a room to a regular for 24 hours, from the instant the booking is made.",
-          "refs": [
-            {
-              "type": "term-relation",
-              "to": "s-wundmhpyzehe2f2",
-              "ratio": "0..N:1"
-            },
-            {
-              "type": "term-relation",
-              "to": "s-kn467afdcxgnk6b",
-              "ratio": "0..N:1"
-            },
-            {
-              "type": "cites",
-              "from": "s-mv5krsy8q6c9vre"
-            }
-          ],
-          "meta": {
-            "decisions": [
-              {
-                "date": "2026-11-01",
-                "problem": "A booking let a room for one night, whereas the saloon lets a room for 24 hours from the instant the booking is made, and those hours may fall across two nights.",
-                "ruling": "The owner: a room is let for 24 hours from the instant its booking is made; the nights those hours hold are not counted, no room is let by the hour, and none is booked ahead.",
-                "type": "textual"
-              }
-            ]
-          }
-        },
-        {
-          "location": "contracts/1",
+          "location": "contracts/1.1",
           "sid": "s-j3b7zs9299nj5fr",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "A refusal changes nothing",
           "status": "approved",
           "text": "A domain that refuses an operation, or any part of it, leaves everything the domains keep as it was.",
@@ -235,9 +153,9 @@
           }
         },
         {
-          "location": "contracts/2",
+          "location": "contracts/1.2",
           "sid": "s-xgkgb3kvcbs7x5v",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "A request names only what the saloon keeps",
           "status": "approved",
           "text": "Each domain refuses a request that names something of a kind the domain keeps — a tab, a supply, a room — that it does not hold, except the tab a request opens.",
@@ -276,9 +194,9 @@
           }
         },
         {
-          "location": "contracts/3",
+          "location": "contracts/1.3",
           "sid": "s-ghhractkb4sywee",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "An order goes on the tab whole or not at all",
           "status": "approved",
           "text": "The tabs take a regular's order as one operation: they take out of the stock as many of each supply as the order asks for and write the order's price to the regular's journal as a charge.",
@@ -321,9 +239,9 @@
           }
         },
         {
-          "location": "contracts/4",
+          "location": "contracts/1.4",
           "sid": "s-5f774mswy72x3gh",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "A booking goes on the tab whole or not at all",
           "status": "approved",
           "text": "The rooms book a room for a regular as one operation: they let the room and have the room's price written to the regular's tab as a charge.",

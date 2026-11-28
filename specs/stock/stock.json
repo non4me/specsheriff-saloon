@@ -14,7 +14,7 @@
         {
           "location": "stock/1.1",
           "sid": "s-6c6uhutp3355ewu",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The stock never falls below zero",
           "status": "approved",
           "text": "The stock refuses to take out more of a supply than it holds.",
@@ -47,39 +47,35 @@
         {
           "location": "stock/1.2",
           "sid": "s-f3kv8352za6w2un",
-          "kind": "recordType",
+          "kind": "RecordType",
           "title": "Supply",
           "status": "approved",
           "text": "A supply as the stock holds it.",
-          "fields": [
-            {
-              "name": "name",
-              "type": {
-                "is": "text"
+          "schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The supply's name, which identifies it."
               },
-              "required": true,
-              "text": "The supply's name, which identifies it."
+              "price": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "description": "What one of it costs at the bar, in cents."
+              },
+              "inStock": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "How many of it the saloon holds."
+              }
             },
-            {
-              "name": "price",
-              "type": {
-                "is": "whole number",
-                "exclusiveMinimum": 0
-              },
-              "required": true,
-              "text": "What one of it costs at the bar, in cents."
-            },
-            {
-              "name": "inStock",
-              "type": {
-                "is": "whole number",
-                "minimum": 0
-              },
-              "required": true,
-              "text": "How many of it the saloon holds."
-            }
-          ],
-          "unknown": "refused",
+            "required": [
+              "name",
+              "price",
+              "inStock"
+            ],
+            "unevaluatedProperties": false
+          },
           "identifiedBy": "name",
           "refs": [
             {
@@ -98,39 +94,43 @@
           "meta": {
             "code": [
               {
+                "file": "src/generated/checks.json"
+              },
+              {
                 "file": "src/generated/types.ts"
               }
+            ],
+            "tests": [
+              "test/records.test.ts::@spec s-f3kv8352za6w2un takes a supply only with its name, a price above zero, how many the saloon holds and no other field"
             ]
           }
         },
         {
           "location": "stock/1.3",
           "sid": "s-vugzkbduqu86uhr",
-          "kind": "recordType",
+          "kind": "RecordType",
           "title": "Order line",
           "status": "approved",
           "text": "One supply an order asks the stock for, and how many of it.",
-          "fields": [
-            {
-              "name": "supply",
-              "type": {
-                "is": "identifier of",
-                "record": "s-f3kv8352za6w2un"
+          "schema": {
+            "type": "object",
+            "properties": {
+              "supply": {
+                "identifierOf": "s-f3kv8352za6w2un",
+                "description": "The supply asked for."
               },
-              "required": true,
-              "text": "The supply asked for."
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "How many of the supply the order asks for."
+              }
             },
-            {
-              "name": "quantity",
-              "type": {
-                "is": "whole number",
-                "minimum": 1
-              },
-              "required": true,
-              "text": "How many of the supply the order asks for."
-            }
-          ],
-          "unknown": "refused",
+            "required": [
+              "supply",
+              "quantity"
+            ],
+            "unevaluatedProperties": false
+          },
           "refs": [
             {
               "type": "constrains",
@@ -148,8 +148,14 @@
           "meta": {
             "code": [
               {
+                "file": "src/generated/checks.json"
+              },
+              {
                 "file": "src/generated/types.ts"
               }
+            ],
+            "tests": [
+              "test/records.test.ts::@spec s-vugzkbduqu86uhr takes an order line only with a supply, a quantity of at least 1 and no other field"
             ]
           }
         }

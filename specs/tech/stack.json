@@ -14,7 +14,7 @@
         {
           "location": "tech/stack/1",
           "sid": "s-s2d8zd3ca6egrwf",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "A library in TypeScript on Node",
           "status": "approved",
           "text": "The system is a library whose classes a caller imports, written in TypeScript that Node 24 or later runs as it stands by stripping its types.",
@@ -39,7 +39,7 @@
         {
           "location": "tech/stack/2",
           "sid": "s-yuhpy7wst359nnw",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The system's data is kept in memory",
           "status": "approved",
           "text": "The system keeps everything its domains hold in the objects its caller creates.",
@@ -54,7 +54,7 @@
         {
           "location": "tech/stack/3",
           "sid": "s-ebkd2pa8ccjtkhn",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "How the code is checked",
           "status": "approved",
           "text": "`npm test` checks the code with `tsc --noEmit` of TypeScript 5.9.3, under a `tsconfig.json` setting `strict`, `module` to `nodenext`, `erasableSyntaxOnly`, `verbatimModuleSyntax` and `allowImportingTsExtensions`, then runs the tests with `node --test \"test/**/*.test.ts\"`.",
@@ -69,7 +69,7 @@
         {
           "location": "tech/stack/4",
           "sid": "s-hvqpka9xadrdhxp",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The generated types and runtime checks",
           "status": "approved",
           "text": "The system's code takes the types of the data records from `src/generated/types.ts` and their runtime checks from `src/generated/checks.json`, both generated from the data record nodes.",
@@ -101,7 +101,7 @@
         {
           "location": "tech/stack/5",
           "sid": "s-rrvpxyz6pa53sa6",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The validator of the runtime checks",
           "status": "approved",
           "text": "The runtime checks are run by Ajv 8.20.0 for JSON Schema 2020-12, imported as `import { Ajv2020 } from \"ajv/dist/2020.js\"`, with ajv-formats 3.0.1, imported as `import formats from \"ajv-formats\"` and added by `formats.default(ajv)`, which checks every format in full, the days each month has included.",
@@ -134,7 +134,7 @@
         {
           "location": "tech/stack/6",
           "sid": "s-ydfsa5ueshcc56y",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "A data record is checked on entry",
           "status": "approved",
           "text": "Every method and constructor the system offers its caller checks each data record it is given against the data record's runtime check before anything else, and refuses one that fails it.",
@@ -161,7 +161,7 @@
         {
           "location": "tech/stack/7",
           "sid": "s-9ax5e2x6xzqzb3q",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "A refusal throws",
           "status": "approved",
           "text": "A method or constructor that refuses throws a `Refusal`, an error whose `rule` holds the sid of the rule refusing, or of the data record node whose runtime check failed.",
@@ -184,7 +184,7 @@
         {
           "location": "tech/stack/8",
           "sid": "s-vgw3yx6xnkk4gf6",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "Every check before the first change",
           "status": "approved",
           "text": "A method carrying out an operation makes every check that could refuse the operation before it makes its first change.",

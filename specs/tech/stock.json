@@ -14,7 +14,7 @@
         {
           "location": "tech/stock/1",
           "sid": "s-pcxc2kjytq2fvdc",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "The class Stock",
           "status": "approved",
           "text": "`Stock` is created from the list of supplies the saloon holds, and refuses a list naming one supply twice. It offers `inStock(name)`, `priceOf(name)`, `checkTaking(lines)` and `take(lines)`, where `lines` are order lines.\n\n`checkTaking(lines)` refuses what `take(lines)` would refuse, and changes nothing.\n\nLines naming the same supply are taken as one, their quantities added up. `checkTaking` and `take` check, in this order: each line against the runtime check of the Order line; that each supply a line names is one the stock holds (§s-xgkgb3kvcbs7x5v); and that the stock holds as many of each supply as the lines together ask for (§s-6c6uhutp3355ewu). They refuse at the first check that fails.",

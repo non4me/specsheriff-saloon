@@ -5,5 +5,23 @@
   "tests": [
     "test/**/*.test.ts"
   ],
-  "testCommand": "npm test"
+  "testCommand": "npm test",
+  "extensions": [
+    {
+      "name": "domains",
+      "chosen": true,
+      "by": "vladimir.troyanenko@gmail.com"
+    },
+    {
+      "name": "recordtype",
+      "chosen": true,
+      "by": "vladimir.troyanenko@gmail.com"
+    }
+  ],
+  "approvalStatus": [
+    {
+      "status": "approved",
+      "by": "vladimir.troyanenko@gmail.com"
+    }
+  ]
 }

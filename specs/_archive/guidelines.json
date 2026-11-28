@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "scope": "_guidelines",
+  "section": "guidelines",
+  "nodes": [
+    {
+      "location": "_guidelines/project/3",
+      "kind": "TextRule",
+      "title": "The specification is live",
+      "status": "approved",
+      "text": "This project's specification is live.",
+      "reason": "Every symbol of the saloon's code and every test carries the SpecTag of the node it implements or is written from, so a draft would only stop the tests from running at a push (§s-xhcmchcngykvn2k).",
+      "refs": [
+        {
+          "type": "refines",
+          "to": "s-qzthyh7yqvfhsa2"
+        },
+        {
+          "type": "cites",
+          "to": "s-xhcmchcngykvn2k"
+        }
+      ],
+      "archived": {
+        "date": "2026-11-28",
+        "reason": "Replaced by the entry in `sheriff.config.json` that records the specification's approval status"
+      }
+    }
+  ]
+}

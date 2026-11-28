@@ -6,12 +6,11 @@
     {
       "location": "rooms",
       "sid": "s-8werye2rh9hrk76",
-      "kind": "domain",
+      "kind": "header",
       "title": "rooms",
       "status": "approved",
       "text": "Lets the rooms upstairs, and keeps their bookings.",
       "level": "service",
-      "code": "src/rooms",
       "sections": [
         {
           "sid": "s-ckk8pd7tkj94k4b",

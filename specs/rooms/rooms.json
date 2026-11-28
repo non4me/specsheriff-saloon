@@ -12,9 +12,58 @@
       "text": "Which rooms the saloon lets, to whom, and when.",
       "children": [
         {
+          "location": "rooms/room",
+          "sid": "s-wundmhpyzehe2f2",
+          "kind": "term",
+          "title": "room",
+          "status": "approved",
+          "text": "A bedroom upstairs that the saloon lets.",
+          "refs": [
+            {
+              "type": "term-relation",
+              "from": "s-v5pj2nz366fp7kb",
+              "ratio": "1:0..*"
+            }
+          ]
+        },
+        {
+          "location": "rooms/booking",
+          "sid": "s-v5pj2nz366fp7kb",
+          "kind": "term",
+          "title": "booking",
+          "status": "approved",
+          "text": "The letting of a room to a regular for 24 hours, from the instant the booking is made.",
+          "refs": [
+            {
+              "type": "term-relation",
+              "to": "s-wundmhpyzehe2f2",
+              "ratio": "0..*:1"
+            },
+            {
+              "type": "term-relation",
+              "to": "s-kn467afdcxgnk6b",
+              "ratio": "0..*:1"
+            },
+            {
+              "type": "cites",
+              "from": "s-mv5krsy8q6c9vre"
+            }
+          ],
+          "meta": {
+            "decisions": [
+              {
+                "date": "2026-11-01",
+                "problem": "A booking let a room for one night, whereas the saloon lets a room for 24 hours from the instant the booking is made, and those hours may fall across two nights.",
+                "ruling": "The owner: a room is let for 24 hours from the instant its booking is made; the nights those hours hold are not counted, no room is let by the hour, and none is booked ahead.",
+                "type": "textual"
+              }
+            ]
+          }
+        },
+        {
           "location": "rooms/1.1",
           "sid": "s-mv5krsy8q6c9vre",
-          "kind": "rule",
+          "kind": "TextRule",
           "title": "No hour of a room is let twice",
           "status": "approved",
           "text": "The rooms refuse to book a room at an instant earlier than 24 hours after a booking of that room they already keep was made.",
@@ -48,31 +97,30 @@
         {
           "location": "rooms/1.2",
           "sid": "s-pnwehzrzuhuem8y",
-          "kind": "recordType",
+          "kind": "RecordType",
           "title": "Room",
           "status": "approved",
           "text": "A room as the saloon lets it.",
-          "fields": [
-            {
-              "name": "number",
-              "type": {
-                "is": "whole number",
-                "minimum": 1
+          "schema": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The number on the room's door, which identifies it."
               },
-              "required": true,
-              "text": "The number on the room's door, which identifies it."
+              "price": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "description": "What a booking of it costs, in cents."
+              }
             },
-            {
-              "name": "price",
-              "type": {
-                "is": "whole number",
-                "exclusiveMinimum": 0
-              },
-              "required": true,
-              "text": "What a booking of it costs, in cents."
-            }
-          ],
-          "unknown": "refused",
+            "required": [
+              "number",
+              "price"
+            ],
+            "unevaluatedProperties": false
+          },
           "identifiedBy": "number",
           "refs": [
             {
@@ -83,47 +131,48 @@
           "meta": {
             "code": [
               {
+                "file": "src/generated/checks.json"
+              },
+              {
                 "file": "src/generated/types.ts"
               }
+            ],
+            "tests": [
+              "test/records.test.ts::@spec s-pnwehzrzuhuem8y takes a room only with a door number of at least 1, a price above zero and no other field"
             ]
           }
         },
         {
           "location": "rooms/1.3",
           "sid": "s-sypqtqmjnaadg9g",
-          "kind": "recordType",
+          "kind": "RecordType",
           "title": "Booking",
           "status": "approved",
           "text": "A booking as the rooms keep it.",
-          "fields": [
-            {
-              "name": "room",
-              "type": {
-                "is": "identifier of",
-                "record": "s-pnwehzrzuhuem8y"
+          "schema": {
+            "type": "object",
+            "properties": {
+              "room": {
+                "identifierOf": "s-pnwehzrzuhuem8y",
+                "description": "The room let."
               },
-              "required": true,
-              "text": "The room let."
+              "madeAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The instant the rooms made the booking."
+              },
+              "regular": {
+                "identifierOf": "s-6zwzkthktpq6c3c",
+                "description": "The regular the room is let to."
+              }
             },
-            {
-              "name": "madeAt",
-              "type": {
-                "is": "instant"
-              },
-              "required": true,
-              "text": "The instant the rooms made the booking."
-            },
-            {
-              "name": "regular",
-              "type": {
-                "is": "identifier of",
-                "record": "s-6zwzkthktpq6c3c"
-              },
-              "required": true,
-              "text": "The regular the room is let to."
-            }
-          ],
-          "unknown": "refused",
+            "required": [
+              "room",
+              "madeAt",
+              "regular"
+            ],
+            "unevaluatedProperties": false
+          },
           "refs": [
             {
               "type": "constrains",
@@ -137,8 +186,14 @@
           "meta": {
             "code": [
               {
+                "file": "src/generated/checks.json"
+              },
+              {
                 "file": "src/generated/types.ts"
               }
+            ],
+            "tests": [
+              "test/records.test.ts::@spec s-sypqtqmjnaadg9g takes a booking only with a room, the instant it was made, a regular and no other field"
             ]
           }
         }
