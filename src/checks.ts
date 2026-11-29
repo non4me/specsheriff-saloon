@@ -40,7 +40,7 @@ const RECORD_SIDS: { [name in keyof Records]: string } = {
  */
 const ajv = new Ajv2020({ allErrors: true });
 formats.default(ajv);
-// Ajv resolves a $ref to an $anchor, but its strict mode does not recognize $anchor as a keyword.
+// Ajv resolves a $ref that points to an $anchor, but its strict mode does not recognize $anchor as a keyword.
 ajv.addKeyword("$anchor");
 ajv.addSchema(checks, "checks");
 

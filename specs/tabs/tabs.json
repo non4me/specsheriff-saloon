@@ -257,7 +257,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-6zwzkthktpq6c3c takes a tab only with its regular, a limit of zero or more and no other field"
+              "test/records.test.ts::@spec s-6zwzkthktpq6c3c accepts a tab only with its regular, a limit of zero or more and no other field"
             ]
           }
         },
@@ -325,7 +325,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-2896rux5emnnwpy takes a journal entry only with a regular, whether it is a charge or a repayment, an amount above zero, the instant it was accepted and no other field"
+              "test/records.test.ts::@spec s-2896rux5emnnwpy accepts a journal entry only with a regular, its kind (a charge or a repayment), an amount above zero, the instant it was accepted and no other field"
             ]
           }
         },
@@ -371,7 +371,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-ehcz87hd3ygcjtp takes a charge only with a regular, an amount above zero and no other field"
+              "test/records.test.ts::@spec s-ehcz87hd3ygcjtp accepts a charge only with a regular, an amount above zero and no other field"
             ]
           }
         },
@@ -417,7 +417,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-gj3c6xu7mtvmgfm takes a repayment only with a regular, an amount above zero and no other field"
+              "test/records.test.ts::@spec s-gj3c6xu7mtvmgfm accepts a repayment only with a regular, an amount above zero and no other field"
             ]
           }
         },
@@ -470,7 +470,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-6dg6rvnzg7xmcm9 takes an order only with a regular, at least one line that passes the order line's check, and no other field"
+              "test/records.test.ts::@spec s-6dg6rvnzg7xmcm9 accepts an order only with a regular, at least one line that passes the order line's check, and no other field"
             ]
           }
         }

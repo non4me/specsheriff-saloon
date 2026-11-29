@@ -138,7 +138,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-pnwehzrzuhuem8y takes a room only with a door number of at least 1, a price above zero and no other field"
+              "test/records.test.ts::@spec s-pnwehzrzuhuem8y accepts a room only with a door number of at least 1, a price above zero and no other field"
             ]
           }
         },
@@ -193,7 +193,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-sypqtqmjnaadg9g takes a booking only with a room, the instant it was made, a regular and no other field"
+              "test/records.test.ts::@spec s-sypqtqmjnaadg9g accepts a booking only with a room, the instant it was made, a regular and no other field"
             ]
           }
         }

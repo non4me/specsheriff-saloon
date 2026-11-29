@@ -101,7 +101,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-f3kv8352za6w2un takes a supply only with its name, a price above zero, how many the saloon holds and no other field"
+              "test/records.test.ts::@spec s-f3kv8352za6w2un accepts a supply only with its name, a price above zero, how many of it the saloon holds and no other field"
             ]
           }
         },
@@ -155,7 +155,7 @@
               }
             ],
             "tests": [
-              "test/records.test.ts::@spec s-vugzkbduqu86uhr takes an order line only with a supply, a quantity of at least 1 and no other field"
+              "test/records.test.ts::@spec s-vugzkbduqu86uhr accepts an order line only with a supply, a quantity of at least 1 and no other field"
             ]
           }
         }
