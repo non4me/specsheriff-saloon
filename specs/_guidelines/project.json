@@ -8,7 +8,7 @@
       "sid": "s-fc6n7wx4rw5ug4a",
       "kind": "section",
       "title": "The project's own guidelines",
-      "status": "draft",
+      "status": "approved",
       "text": "What only this project's specification needs beyond the SpecSheriff guidelines.",
       "owners": [
         "vladimir.troyanenko@gmail.com"
@@ -79,7 +79,7 @@
           "sid": "s-xpgv8acprtuvvqp",
           "kind": "TextRule",
           "title": "When the tests run",
-          "status": "draft",
+          "status": "approved",
           "text": "The tests run before every push.",
           "refs": [
             {
