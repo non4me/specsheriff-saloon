@@ -17,6 +17,10 @@
           "kind": "term",
           "title": "debt",
           "status": "approved",
+          "approval": {
+            "fingerprint": "fadda0f37c2dd7ac9e21f67887c511a86bacdcbee626327a0ac7f9f0e1040a39",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "What a regular owes on their tab: the sum of the charges on its journal less the sum of the repayments on it.",
           "refs": [
             {
@@ -50,6 +54,10 @@
           "kind": "TextRule",
           "title": "One tab for a regular",
           "status": "approved",
+          "approval": {
+            "fingerprint": "6d3345f522e5547dd5fc0bb39d7f85e8b3f32afd4e399e1cec490f9744526317",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tabs refuse to open a tab for a regular they already keep a tab for.",
           "reason": "A tab's limit bounds what its regular owes, and with two tabs a regular could owe more than the limit of either. A tab is also identified by its regular's name, so of two tabs for one regular, which one a charge or a repayment goes to would be a guess.",
           "refs": [
@@ -79,6 +87,10 @@
           "kind": "TextRule",
           "title": "A tab holds the debt within the limit",
           "status": "approved",
+          "approval": {
+            "fingerprint": "da2c5479a51f20c1e1dc09d0328a12ff11658cbb1f0b0bb2479858777adfdaf9",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tabs refuse a charge that would take a regular's debt above the limit of their tab.",
           "reason": "The limit is what the saloon agreed to let a regular owe: a debt above it is credit nobody granted.",
           "refs": [
@@ -117,6 +129,10 @@
           "kind": "TextRule",
           "title": "A repayment never takes the debt below zero",
           "status": "approved",
+          "approval": {
+            "fingerprint": "a1dcd889bbfa019a8f56d35cff47488fa079b953e26857ba4bf7c1568fa81cb0",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tabs refuse a repayment larger than the regular's debt.",
           "reason": "A debt below zero would be money the saloon owes the regular, which a tab is not kept for.",
           "refs": [
@@ -146,6 +162,10 @@
           "kind": "TextRule",
           "title": "The tabs write everything they accept to the journal",
           "status": "approved",
+          "approval": {
+            "fingerprint": "baed3997b051ddf80ba91a5ffe6f39153dc76b2198032475cd9010f4d122cbac",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tabs write every charge and every repayment they accept to the journal of the regular's tab, each as a journal entry.",
           "reason": "The debt is read off the journal (§s-r64zmxy6x6bvzyw), so a charge or a repayment left out of it would leave the debt wrong.",
           "refs": [
@@ -179,6 +199,10 @@
           "kind": "TextRule",
           "title": "The price of an order",
           "status": "approved",
+          "approval": {
+            "fingerprint": "3f689bc0e80833eb75661581c5a6831816fa606b8f8d46c7dc90fc39dab6e3ff",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tabs price an order as the sum, over its lines, of the supply's price times how many of it the line asks for.",
           "reason": "An order is charged for what it takes out of the stock, at the price the stock holds for each supply.",
           "refs": [
@@ -216,6 +240,10 @@
           "kind": "RecordType",
           "title": "Tab",
           "status": "approved",
+          "approval": {
+            "fingerprint": "0bde8f41545c356c899445dbed0d3ab9d8488de1ca73e9b8fd2c2fdf0590172a",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A regular's tab as the saloon opens it.",
           "schema": {
             "type": "object",
@@ -267,6 +295,10 @@
           "kind": "RecordType",
           "title": "Journal entry",
           "status": "approved",
+          "approval": {
+            "fingerprint": "c35dc8e42d359e5e2f2ce975200750b487872b45e9856bbaa9d39c8ad0f87e4d",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "One charge or repayment the tabs accepted.",
           "schema": {
             "type": "object",
@@ -335,6 +367,10 @@
           "kind": "RecordType",
           "title": "Charge",
           "status": "approved",
+          "approval": {
+            "fingerprint": "1956aa7412dff3d2f9a97e009e8d00cddc266c34afe730643294f6cb02900c94",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A charge as it comes to the tabs.",
           "schema": {
             "type": "object",
@@ -381,6 +417,10 @@
           "kind": "RecordType",
           "title": "Repayment",
           "status": "approved",
+          "approval": {
+            "fingerprint": "3bc29761eda750af9c9642e706f0e67ffbea68db3151fa1ab29513ef5e7a6e3e",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A repayment as it comes to the tabs.",
           "schema": {
             "type": "object",
@@ -427,6 +467,10 @@
           "kind": "RecordType",
           "title": "Order",
           "status": "approved",
+          "approval": {
+            "fingerprint": "9dbab01e8e25d99bfcd65766d5134273e9de64cd86ae8009ce60b48b80234a66",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A regular's order as it comes to the tabs.",
           "schema": {
             "type": "object",

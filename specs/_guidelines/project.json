@@ -21,6 +21,10 @@
           "kind": "TextRule",
           "title": "The levels of the domains",
           "status": "approved",
+          "approval": {
+            "fingerprint": "e7a976eb40906942b0ed83cce1ba73dcae777437f302e723171a3e9ecf697ae0",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The domains stand at these levels, from the general to the particular: service, the domains that deal with a regular, keeping what the regular takes or owes; goods, the domains that keep what the saloon has to sell and know no regular.",
           "reason": "What a regular takes or owes is made of what the saloon has to sell, and what the saloon has to sell depends on no regular, so the service stands above the goods.",
           "refs": [
@@ -43,6 +47,10 @@
           "kind": "TextRule",
           "title": "The choices of the stack no symbol carries",
           "status": "approved",
+          "approval": {
+            "fingerprint": "ee34203644c16222358fa09c2ea13010b72dba37027a188e3c94e1b01e1af12f",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The rules of the stack choosing the language and the runtime (§s-s2d8zd3ca6egrwf), where the data is kept (§s-yuhpy7wst359nnw) and how the code is checked (§s-ebkd2pa8ccjtkhn) are exempt from being implemented.",
           "reason": "They are carried out by the repository's setup — its package and its compiler's settings — and by the objects a caller creates, rather than by a symbol of the system's code, so no symbol can carry their SpecTag and no test of the system can verify them, and each would be reported as not implemented for as long as it stood (§s-6fw72j65jkqrfpf).",
           "refs": [
@@ -80,6 +88,10 @@
           "kind": "TextRule",
           "title": "When the tests run",
           "status": "approved",
+          "approval": {
+            "fingerprint": "f4223fc66e16d3efbab996b803503c0cd00e5912796b3f481e4dec59da97e450",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tests run before every push.",
           "refs": [
             {

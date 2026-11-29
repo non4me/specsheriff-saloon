@@ -17,6 +17,10 @@
           "kind": "term",
           "title": "regular",
           "status": "approved",
+          "approval": {
+            "fingerprint": "bc9e3864727ce72f13ee217917d038130043f7f9fa1e4ea32698500b9e38c01e",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A patron the saloon runs a tab for, known by name.",
           "refs": [
             {
@@ -42,6 +46,10 @@
           "kind": "term",
           "title": "tab",
           "status": "approved",
+          "approval": {
+            "fingerprint": "3f7412cdd08a059fb805786ebef004b235d3399a5ee0f5dbb5fbd6e7c137a225",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The account the saloon keeps for a regular: its journal, the charges and repayments written to it, and its limit, the most the regular may owe on it.",
           "refs": [
             {
@@ -72,6 +80,10 @@
           "kind": "term",
           "title": "charge",
           "status": "approved",
+          "approval": {
+            "fingerprint": "ccd60989b28b659da792e339fc7d202a51f7cd20c31f069b984701d94bc03833",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "An amount a regular comes to owe on their tab, for an order or a booking.",
           "refs": [
             {
@@ -87,6 +99,10 @@
           "kind": "term",
           "title": "repayment",
           "status": "approved",
+          "approval": {
+            "fingerprint": "7f65170557c984fa9f0298fbd39daaa8d926a7ff930fd0113af049b05d003f4b",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "An amount a regular pays back on their tab.",
           "refs": [
             {
@@ -102,6 +118,10 @@
           "kind": "term",
           "title": "supply",
           "status": "approved",
+          "approval": {
+            "fingerprint": "4f33e7390f23cd2cbaaf0ff96093f09b8b4da71f71b5fa43e71c3222ced1a204",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A thing the saloon keeps in stock and sells at the bar by the piece, such as a bottle or a plate of beans.",
           "refs": [
             {
@@ -117,6 +137,10 @@
           "kind": "term",
           "title": "order",
           "status": "approved",
+          "approval": {
+            "fingerprint": "37a25ff4def950917b73c8bff6581480cf4641cd1a145e6d88f727a5bf2fd6fc",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "What a regular asks for at the bar at one time: one or more supplies, each with how many of it.",
           "refs": [
             {
@@ -137,6 +161,10 @@
           "kind": "TextRule",
           "title": "A refusal changes nothing",
           "status": "approved",
+          "approval": {
+            "fingerprint": "c939823fb5617a0604236304894071add68b11164207107838002f25a349d587",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A domain that refuses an operation, or any part of it, leaves everything the domains keep as it was.",
           "reason": "A refusal that changed anything would carry out a part of what it refused.",
           "refs": [
@@ -158,6 +186,10 @@
           "kind": "TextRule",
           "title": "A request names only what the saloon keeps",
           "status": "approved",
+          "approval": {
+            "fingerprint": "e45ab4a4ca878e903b431b19edca4eb47baa93323d43de3fc1426457ff872230",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "Each domain refuses a request that names something of a kind the domain keeps — a tab, a supply, a room — that it does not hold, except the tab a request opens.",
           "reason": "A request naming what the saloon does not keep has nothing to act on: no tab to charge, repay or read, no supply to take or price, no room to let.",
           "refs": [
@@ -199,6 +231,10 @@
           "kind": "TextRule",
           "title": "An order goes on the tab whole or not at all",
           "status": "approved",
+          "approval": {
+            "fingerprint": "1bc9d031228c7f5cd4291232997b1e5a93ed704a26b01a4b5cfdd9e2bccfa649",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The tabs take a regular's order as one operation: they take out of the stock as many of each supply as the order asks for and write the order's price to the regular's journal as a charge.",
           "reason": "An order carried out in part leaves the stock and the tab disagreeing about what the regular had: supplies gone that nobody owes for, or a debt for supplies still on the shelf.",
           "refs": [
@@ -244,6 +280,10 @@
           "kind": "TextRule",
           "title": "A booking goes on the tab whole or not at all",
           "status": "approved",
+          "approval": {
+            "fingerprint": "c24b3c94996f8a007f2be7d3bd16222db46e083732bd6f099a451e3fa51b7ea8",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The rooms book a room for a regular as one operation: they let the room and have the room's price written to the regular's tab as a charge.",
           "reason": "A booking and its charge carried out apart leave the rooms and the tab disagreeing about what the regular had: a room let that nobody owes for, or a debt for a room never let.",
           "refs": [

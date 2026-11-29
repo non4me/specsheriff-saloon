@@ -17,6 +17,10 @@
           "kind": "term",
           "title": "room",
           "status": "approved",
+          "approval": {
+            "fingerprint": "1cb57ecd4efa6cecaef0a0a053dbb05ec176f79b0e42bc5eb47d74adb755af3a",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A bedroom upstairs that the saloon lets.",
           "refs": [
             {
@@ -32,6 +36,10 @@
           "kind": "term",
           "title": "booking",
           "status": "approved",
+          "approval": {
+            "fingerprint": "3556f50c2d7716e542206bd5d6d49b6b765cd4c93b30043c28a8c76360d75949",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The letting of a room to a regular for 24 hours, from the instant the booking is made.",
           "refs": [
             {
@@ -66,6 +74,10 @@
           "kind": "TextRule",
           "title": "No hour of a room is let twice",
           "status": "approved",
+          "approval": {
+            "fingerprint": "e06c8cc0d1aa3c2c80891781a6fe818da3c987378c5e535bd83a5bbd19e78c8c",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The rooms refuse to book a room at an instant earlier than 24 hours after a booking of that room they already keep was made.",
           "reason": "A booking holds its room for 24 hours from the instant it is made (§s-v5pj2nz366fp7kb), and a room has a bed for one booking at a time: a second booking within those hours promises that bed to a second regular, or charges the same regular twice for it.",
           "refs": [
@@ -100,6 +112,10 @@
           "kind": "RecordType",
           "title": "Room",
           "status": "approved",
+          "approval": {
+            "fingerprint": "38bc5c6902bd7740dc7fb6b6abcb562882611d619c84074a532a516ae5152247",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A room as the saloon lets it.",
           "schema": {
             "type": "object",
@@ -148,6 +164,10 @@
           "kind": "RecordType",
           "title": "Booking",
           "status": "approved",
+          "approval": {
+            "fingerprint": "fb45f5ae73cd4f36737b8767fee0cbd884b30528018f96e85d0ca4599507fbae",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A booking as the rooms keep it.",
           "schema": {
             "type": "object",

@@ -17,6 +17,10 @@
           "kind": "TextRule",
           "title": "The stock never falls below zero",
           "status": "approved",
+          "approval": {
+            "fingerprint": "858ea98325fd1dd7b2949822d5303802ca098d84259b78a88b47c4cd6609071f",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "The stock refuses to take out more of a supply than it holds.",
           "reason": "A supply counted below zero would record as sold what the saloon never had.",
           "refs": [
@@ -50,6 +54,10 @@
           "kind": "RecordType",
           "title": "Supply",
           "status": "approved",
+          "approval": {
+            "fingerprint": "cd085feaa03a6841e5b798b0a1a9d70b8b9de263c34b8a640c5202fe65a1d673",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "A supply as the stock holds it.",
           "schema": {
             "type": "object",
@@ -111,6 +119,10 @@
           "kind": "RecordType",
           "title": "Order line",
           "status": "approved",
+          "approval": {
+            "fingerprint": "f18656aba02af60b573fb1091d84e1dfa8c613143f274ca9464c97fc8fec37dc",
+            "by": "vladimir.troyanenko@gmail.com"
+          },
           "text": "One supply an order asks the stock for, and how many of it.",
           "schema": {
             "type": "object",
