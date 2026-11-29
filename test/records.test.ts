@@ -5,8 +5,8 @@ import { Refusal } from "../src/refusal.ts";
 
 type RecordName = Parameters<typeof checked>[0];
 const refusedBy = (sid: string) => (e: unknown) => e instanceof Refusal && e.rule === sid;
-// Takes a record that meets its RecordType as it is. Then refuses the same record without each of its fields, and with
-// a field that its RecordType does not declare.
+// Asserts that checked returns, unchanged, a record that conforms to its RecordType. Then asserts that checked refuses
+// each copy of the record that lacks one of its fields, and a copy with a field that its RecordType does not declare.
 const holdsItsFields = (record: RecordName, sid: string, value: { [field: string]: unknown }) => {
   assert.deepEqual(checked(record, value), value);
   for (const field of Object.keys(value)) {

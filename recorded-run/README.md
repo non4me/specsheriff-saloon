@@ -7,9 +7,10 @@ through. The independent reviewer refuses the commit, naming the rule on the lim
 
 ## The change
 
-[`limit-dropped.patch.gz`](limit-dropped.patch.gz) was made on the saloon at `6cc1e7b`. SpecSheriff 0.5.0 later
-wrote the SpecTags into the tests it changes. The patch is kept compressed, because `sheriff citations` of
-SpecSheriff 0.7.0 refuses a SpecTag in a text file outside the system's code. The patch makes these changes:
+[`limit-dropped.patch.gz`](limit-dropped.patch.gz) was made against the saloon at commit `6cc1e7b`. SpecSheriff
+0.5.0 later wrote the SpecTags into the tests that the patch changes. The patch is kept compressed, because
+`sheriff citations` of SpecSheriff 0.7.0 refuses a SpecTag in a text file outside the system's code. The patch
+makes the following changes:
 
 - `checkCharge` in `src/tabs/tabs.ts` stops summing the regular's journal and compares the charge's
   amount alone with the tab's limit, with a comment saying why: summing the whole journal for every
