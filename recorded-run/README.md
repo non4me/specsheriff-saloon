@@ -27,7 +27,7 @@ debt above the limit of their tab.*
 - `npm test`: the compiler finds nothing, and the 38 tests pass.
 - `sheriff validate`, `sheriff binding` and `sheriff citations` on the commit: nothing refused. Every
   SpecTag still names its rule, and every rule still has a test carrying its SpecTag.
-- `sheriff message`: nothing refused. The message names every node the SpecTags on the changed symbol
+- `sheriff message` (since 2026-11-27, `sheriff commit-message`): nothing refused. The message names every node the SpecTags on the changed symbol
   name:
 
   > Tabs: service at the bar is faster at rush hour: a charge is held to the limit by itself, so
