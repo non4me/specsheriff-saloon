@@ -1,22 +1,22 @@
 # The saloon
 
 The worked example of [SpecSheriff](https://github.com/non4me/SpecSheriff): the saloon of a frontier
-town — its stock, the tabs its regulars run, and the rooms upstairs — specified, tested and built by
-the method, set up the way any project takes it up.
+town — its stock, the tabs its regulars run, and the rooms upstairs — specified, tested and built with
+the method, set up the way any project adopts it.
 
-The saloon is small on purpose; what it shows is the trail. Every rule of its specification was read
+The saloon is small on purpose; what it shows is the audit trail. Every rule of its specification was read
 and approved by its owner one node at a time. Every symbol of its code carries a SpecTag naming the
-rules it implements, every test opens its name with the SpecTag of the rule it is written from and
-was written before the code, and every commit names the rules it serves and went through the git
-hooks and an independent reviewer. [The recorded run](recorded-run/README.md) shows a change that
+rules it implements. Every test was written before the code, and its name begins with the SpecTag of
+the rule it is written from. Every commit names the rules it serves, has passed the git hooks and has
+been reviewed by an independent reviewer. [The recorded run](recorded-run/README.md) shows a change that
 every test and every deterministic check let through, and that the reviewer refused.
 
 ## What it does
 
 | Domain | Level | What it keeps |
 |---|---|---|
-| stock | goods | how many of each supply the saloon holds and what each costs, never taking out more than it holds |
-| tabs | service | each regular's tab: one for a regular, a limit on the debt, a journal of every charge and repayment, orders priced by their lines and put on the tab whole or not at all |
+| stock | goods | how many of each supply item the saloon holds and what each costs, with no more of an item ever taken out than the saloon holds |
+| tabs | service | each regular's tab: one per regular, a limit on the debt, a journal of every charge and repayment, orders priced by their lines and added to the tab in full or not at all |
 | rooms | service | the rooms upstairs, each let for 24 hours from the instant its booking is made and never twice for the same hours, the booking charged to the tab as one operation |
 
 It is a library in TypeScript on Node, with everything it holds kept in memory. Money is counted in
@@ -45,7 +45,7 @@ tabs.putOrderOnTab({ regular: "Doc", lines: [{ supply: "beans", quantity: 5 }] }
 
 | Path | What it holds |
 |---|---|
-| `specs/_guidelines/project.json` | the project's own guidelines: the levels of the domains, the rules of the stack no symbol carries, and when the tests run |
+| `specs/_guidelines/project.json` | the project's own guidelines: the levels of the domains, the rules of the stack that no symbol implements, and the rule on when the tests run |
 | `specs/contracts/` | the terms the domains share and the rules that hold between them |
 | `specs/stock/`, `specs/tabs/`, `specs/rooms/` | each domain: its header in `00-*.json`, then its rules, the terms that it alone uses, and its RecordTypes |
 | `specs/tech/` | the technical appendix: the stack, and how each domain is built |
@@ -60,7 +60,7 @@ tabs.putOrderOnTab({ regular: "Doc", lines: [{ supply: "beans", quantity: 5 }] }
 Start from a rule and follow it. The rule on the limit, s-n7wmxj35vnsc9uk, is in
 `specs/tabs/tabs.json`, with its reason, its links and the lists of the code and the tests bound to
 it; the class `Tabs` in `src/tabs/tabs.ts` carries its SpecTag, and the tests in
-`test/tabs.test.ts` that open with its SpecTag are written from it. `git log` reads in the order the work went: the specification,
+`test/tabs.test.ts` whose names begin with its SpecTag are written from it. The history in `git log` follows the order in which the work was done: the specification,
 then the stack, then each domain with its tests.
 
 ## Running it
@@ -76,12 +76,12 @@ npm test
 
 ## Changing it
 
-Install the plugin of SpecSheriff as [its guide](https://github.com/non4me/SpecSheriff/blob/main/skills/claude-code/README.md)
-says, and open Claude Code in your clone: `.claude/settings.json` offers the plugin once you trust
-the folder, and the first session turns on the git hooks in `.githooks/`. From then on every commit
-is checked as the ones in the history were. A change begins in the specification: ask the agent
-for the change you want, and it proposes the rule, puts it to the owner, and only then writes its
-test and its code.
+Install the SpecSheriff plugin as [its guide](https://github.com/non4me/SpecSheriff/blob/main/skills/claude-code/README.md)
+says, and open Claude Code in your clone of this repository: `.claude/settings.json` offers the plugin
+once you trust the folder, and the first session turns on the git hooks in `.githooks/`. From then on
+every commit is checked as the ones in the history were. A change begins with the specification: ask
+the agent for the change you want. The agent proposes a rule, puts it to the rule's owner for approval,
+and only then writes the rule's tests and code.
 
 ## License
 
