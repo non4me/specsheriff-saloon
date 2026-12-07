@@ -77,8 +77,9 @@ npm test
 ## Changing it
 
 Install the SpecSheriff plugin as [its guide](https://github.com/non4me/SpecSheriff/blob/main/skills/claude-code/README.md)
-says, and open Claude Code in your clone of this repository: `.claude/settings.json` offers the plugin
-once you trust the folder, and the first session turns on the git hooks in `.githooks/`. From then on
+says, and open Claude Code in your clone of this repository. Once you trust the folder,
+`.claude/settings.json` turns the plugin on in this repository, and the first session turns on the git
+hooks in `.githooks/`. From then on
 every commit is checked as the ones in the history were. A change begins with the specification: ask
 the agent for the change you want. The agent proposes a rule, puts it to the rule's owner for approval,
 and only then writes the rule's tests and code.
