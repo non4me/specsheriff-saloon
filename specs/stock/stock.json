@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": "stock",
   "section": "stock",
   "nodes": [
@@ -51,12 +51,14 @@
         {
           "location": "stock/1.2",
           "sid": "s-f3kv8352za6w2un",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Supply",
           "status": "approved",
           "approval": {
-            "fingerprint": "cd085feaa03a6841e5b798b0a1a9d70b8b9de263c34b8a640c5202fe65a1d673",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "2d9b9cfd52c896f7a91623220a061c88eea30f3a0203c0946fe302eada636781",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "A supply as the stock holds it.",
           "schema": {
@@ -95,6 +97,10 @@
               "from": "s-6c6uhutp3355ewu"
             },
             {
+              "type": "refers-to",
+              "from": "s-vugzkbduqu86uhr"
+            },
+            {
               "type": "constrains",
               "from": "s-42z743tznzc48pm"
             }
@@ -116,12 +122,14 @@
         {
           "location": "stock/1.3",
           "sid": "s-vugzkbduqu86uhr",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Order line",
           "status": "approved",
           "approval": {
-            "fingerprint": "f18656aba02af60b573fb1091d84e1dfa8c613143f274ca9464c97fc8fec37dc",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "9e7fe5d2ccc407fd12ad6e0b29f836cee9dd6c86efccfe173fddd3379c34d2d6",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "One supply an order asks the stock for, and how many of it.",
           "schema": {
@@ -145,6 +153,10 @@
           },
           "refs": [
             {
+              "type": "refers-to",
+              "to": "s-f3kv8352za6w2un"
+            },
+            {
               "type": "constrains",
               "from": "s-ghhractkb4sywee"
             },
@@ -155,6 +167,10 @@
             {
               "type": "constrains",
               "from": "s-42z743tznzc48pm"
+            },
+            {
+              "type": "refers-to",
+              "from": "s-6dg6rvnzg7xmcm9"
             }
           ],
           "meta": {

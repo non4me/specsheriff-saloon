@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": "tech",
   "section": "stack",
   "nodes": [
@@ -18,12 +18,17 @@
           "title": "A library in TypeScript on Node",
           "status": "approved",
           "approval": {
-            "fingerprint": "3f484add1398e4421e24549d6deb0d8f6d3852593f2033530218a30cbbb5100c",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "778a227d05ae5a4bec7249193c91f689d4874b05792843ce7c9bbb329ffded5c",
+            "by": "vladimir.troyanenko@gmail.com",
+            "updatedAt": "2026-12-10T21:10:05Z"
           },
-          "text": "The system is a library whose classes a caller imports, written in TypeScript that Node 24 or later runs as it stands by stripping its types.",
-          "reason": "A library is the least a reader has to set up to run the system and its tests; TypeScript is a language the SpecSheriff tools read SpecTags in and generate types for; and code Node runs by stripping its types needs no build step.",
+          "text": "The system is a library whose classes a caller imports. It is written in TypeScript, which Node 24 or later runs as is, stripping the type annotations.",
+          "reason": "A library needs the least setup before the system and its tests can run. The TypeScript compiler checks the code against the types generated from the RecordFormats (§s-gmdsv792bz2smf3). Code that Node runs by stripping its type annotations needs no build step.",
           "refs": [
+            {
+              "type": "cites",
+              "to": "s-gmdsv792bz2smf3"
+            },
             {
               "type": "exempts",
               "from": "s-ffdhnma83jhbuxu"
@@ -85,15 +90,17 @@
           "title": "The generated types and runtime checks",
           "status": "approved",
           "approval": {
-            "fingerprint": "0a3c15a28c733f59cf77f6f9d821ab393caa774117550fc7708307a3c4833a20",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "90e47058996758d7e49fce5a97cec53f470e13c597ccfb831cdb7586abae475e",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:33:49Z"
           },
-          "text": "The system's code takes the types of the data records from `src/generated/types.ts` and their runtime checks from `src/generated/checks.json`, both generated from the data record nodes.",
-          "reason": "Generated into fixed files, the types and runtime checks are found by the code that imports them and by the check comparing them with the data record nodes.",
+          "text": "The system's code takes the types of the data records from `src/generated/types.ts` and their runtime checks from `src/generated/checks.json`, both generated from the RecordFormats.",
+          "reason": "Generated into fixed files, the types and runtime checks are found by the code that imports them and by the check comparing them with the RecordFormats.",
           "refs": [
             {
-              "type": "implements",
-              "to": "s-e877bnfa559tvk9"
+              "type": "refines",
+              "to": "s-gmdsv792bz2smf3"
             }
           ],
           "list": {
@@ -128,8 +135,8 @@
           "reason": "Ajv is the JSON Schema validator most used on Node, and with ajv-formats checking in full it asserts `format`, so an instant or a date that is none, such as 30 February, is refused rather than passed. These forms of import are the ones both the compiler under `nodenext` and Node accept for these packages.",
           "refs": [
             {
-              "type": "implements",
-              "to": "s-e877bnfa559tvk9"
+              "type": "refines",
+              "to": "s-gmdsv792bz2smf3"
             }
           ],
           "meta": {
@@ -165,8 +172,8 @@
           "reason": "A data record that does not match its node would carry into the system a value no rule was written for.",
           "refs": [
             {
-              "type": "implements",
-              "to": "s-e877bnfa559tvk9"
+              "type": "refines",
+              "to": "s-gmdsv792bz2smf3"
             }
           ],
           "meta": {
@@ -189,10 +196,12 @@
           "title": "A refusal throws",
           "status": "approved",
           "approval": {
-            "fingerprint": "d47967b93923ae97b6a11a648c79343eaab020f76c4a7885b3f1a85cbb545baf",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "45f79232faf1d2507cc620a3426bbc70585dce8a5ef8b6b7fe70a08e34945b32",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:33:49Z"
           },
-          "text": "A method or constructor that refuses throws a `Refusal`, an error whose `rule` holds the sid of the rule refusing, or of the data record node whose runtime check failed.",
+          "text": "A method or constructor that refuses throws a `Refusal`, an error whose `rule` holds the sid of the rule refusing, or of the RecordFormat whose runtime check failed.",
           "reason": "One kind of error for every refusal lets a caller tell a refusal from a fault, and the sid tells which rule refused, which a test checks.",
           "refs": [],
           "meta": {

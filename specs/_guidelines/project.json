@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": "_guidelines",
   "section": "project",
   "nodes": [
@@ -106,6 +106,150 @@
               "push"
             ]
           }
+        },
+        {
+          "location": "_guidelines/project/4",
+          "sid": "s-bh7ynj3x58sz7ja",
+          "kind": "TextRule",
+          "title": "The saloon's own kind of node for a data format",
+          "status": "approved",
+          "approval": {
+            "fingerprint": "a299fd6f9d2e14d3ae95b6cda0ec9c5b6cbe1a795867a5f70b3423e020c6d2da",
+            "by": "vladimir.troyanenko@gmail.com",
+            "updatedAt": "2026-12-10T21:10:05Z"
+          },
+          "text": "A RecordFormat is a node that describes the format of the data records that a domain (§s-h6h25ctd3yryudh) receives, keeps or outputs. Its `schema` contains that format as a JSON Schema 2020-12 object.\n\nWherever a RecordFormat's `schema` refers to a RecordFormat, at any depth, it names that RecordFormat by its sid in one of these ways:\n- `{\"$ref\": \"#<sid>\"}` describes a data record in the format of that RecordFormat;\n- `{\"identifierOf\": \"<sid>\"}` describes the identifier of such a data record.\n\nAn object that has the property `identifierOf` may have only one other property, `description`.\n\nA RecordFormat named by an `identifierOf` in a `schema` names, in its `identifiedBy`, the field that identifies its data records. Its `schema` describes that field among its top-level `properties`. An identifier conforms to the schema of that field.",
+          "reason": "The domains rely on the format of the data records that they receive, keep and output. So each format is stated in the specification, and code is bound to it.",
+          "refs": [
+            {
+              "type": "refines",
+              "to": "s-vsh384ybt4w25a2"
+            },
+            {
+              "type": "cites",
+              "to": "s-h6h25ctd3yryudh"
+            },
+            {
+              "type": "cites",
+              "from": "s-gmdsv792bz2smf3"
+            },
+            {
+              "type": "cites",
+              "from": "s-s3ntyq9zuzw38y4"
+            }
+          ],
+          "list": {
+            "of": "the saloon's own kinds of node",
+            "property": "name",
+            "members": [
+              {
+                "name": "RecordFormat",
+                "needsCode": true
+              }
+            ]
+          },
+          "examples": [
+            "In the RecordFormat Booking, the field `room` is `{\"identifierOf\": \"<the sid of Room>\"}`. Room names `number` in its `identifiedBy`, and `number` is an integer no less than 1. So `room` holds an integer no less than 1. The most likely mistake is to write `room` as `{\"type\": \"integer\", \"minimum\": 1}`. Every check passes. But when the schema of Room's `number` changes, `room` keeps the old schema and no longer matches it."
+          ]
+        },
+        {
+          "location": "_guidelines/project/5",
+          "sid": "s-gmdsv792bz2smf3",
+          "kind": "TextRule",
+          "title": "The generator of the types and runtime checks",
+          "status": "approved",
+          "approval": {
+            "fingerprint": "e8b6a816a9a9a8f8c98116c5a61de5ee55c57046e7dcd578d9615a890ede1d1e",
+            "by": "vladimir.troyanenko@gmail.com",
+            "updatedAt": "2026-12-10T21:10:05Z"
+          },
+          "text": "The generator `records` writes, from each RecordFormat (§s-bh7ynj3x58sz7ja), a TypeScript type and a JSON Schema definition that is the RecordFormat's runtime check. Both take their name from the RecordFormat's title: the name is the title's words joined together, with the first letter of each word made a capital letter. Every character other than a Latin letter or a digit separates words and is left out of the name. A definition has its RecordFormat's sid as its `$anchor`, which a `$ref` in a RecordFormat's `schema` points to.\n\nThe generator leaves out each RecordFormat that refers, directly or through other RecordFormats, to a node that has never been approved (§s-qyjw8xez6t6adc3). For each RecordFormat that it leaves out, it writes a report to standard error. The report names the RecordFormat and each node that the RecordFormat refers to directly and that no type is generated for.\n\nThe generator stops with an error, and writes no file, where:\n- two RecordFormats would produce types with the same name;\n- the first word of a RecordFormat's title starts with a digit;\n- a RecordFormat violates one of the requirements for its references to RecordFormats (§s-bh7ynj3x58sz7ja) or for its `refers-to` links (§s-s3ntyq9zuzw38y4).",
+          "reason": "The system's code needs a type and a runtime check for each RecordFormat, and only a project's own generator writes code from the nodes of the project's own kinds (§s-km4x4s26kv7pjze).",
+          "refs": [
+            {
+              "type": "refines",
+              "to": "s-km4x4s26kv7pjze"
+            },
+            {
+              "type": "cites",
+              "to": "s-bh7ynj3x58sz7ja"
+            },
+            {
+              "type": "cites",
+              "to": "s-qyjw8xez6t6adc3"
+            },
+            {
+              "type": "cites",
+              "to": "s-s3ntyq9zuzw38y4"
+            },
+            {
+              "type": "cites",
+              "from": "s-s2d8zd3ca6egrwf"
+            },
+            {
+              "type": "refines",
+              "from": "s-hvqpka9xadrdhxp"
+            },
+            {
+              "type": "refines",
+              "from": "s-rrvpxyz6pa53sa6"
+            },
+            {
+              "type": "refines",
+              "from": "s-ydfsa5ueshcc56y"
+            }
+          ],
+          "list": {
+            "of": "the saloon's own code generators",
+            "property": "name",
+            "members": [
+              {
+                "name": "records"
+              }
+            ]
+          },
+          "examples": [
+            "From the RecordFormat Order line, the generator writes the type `OrderLine`. If Tab had never been approved, the generator would leave out Booking, which refers to Tab. Its report would name Booking and the sid of Tab."
+          ]
+        },
+        {
+          "location": "_guidelines/project/6",
+          "sid": "s-s3ntyq9zuzw38y4",
+          "title": "A RecordFormat links to the RecordFormats it refers to",
+          "kind": "TextRule",
+          "status": "approved",
+          "approval": {
+            "fingerprint": "48a29397378ad346b32c9caf2c3e162499a774fd6aeaacd4f857f708b00bba6d",
+            "by": "vladimir.troyanenko@gmail.com",
+            "updatedAt": "2026-12-10T21:10:05Z"
+          },
+          "text": "A link of the type `refers-to` goes from a RecordFormat (§s-bh7ynj3x58sz7ja) to a RecordFormat that its `schema` refers to. A RecordFormat has such a link to each RecordFormat that its `schema` refers to.",
+          "reason": "The SpecSheriff tools refuse a link to a sid that names no node (§s-x8usyy38qa56k6a). So a reference that is also written as a link cannot name a missing node. The RecordFormat referred to lists that link among its incoming links. A RecordFormat that refers to a RecordFormat of another domain relies on what that domain states. Such reliance must be written as a link (§s-hr7j7scmfkkjnws).",
+          "examples": [
+            "Booking, in the rooms domain, refers to Room and to Tab, which is in the tabs domain. So Booking has a `refers-to` link to Room and another to Tab."
+          ],
+          "refs": [
+            {
+              "type": "refines",
+              "to": "s-sn6au3vcr9uy5pm"
+            },
+            {
+              "type": "cites",
+              "to": "s-bh7ynj3x58sz7ja"
+            },
+            {
+              "type": "cites",
+              "to": "s-hr7j7scmfkkjnws"
+            },
+            {
+              "type": "cites",
+              "to": "s-x8usyy38qa56k6a"
+            },
+            {
+              "type": "cites",
+              "from": "s-gmdsv792bz2smf3"
+            }
+          ]
         }
       ]
     }

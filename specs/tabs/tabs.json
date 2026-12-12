@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": "tabs",
   "section": "tabs",
   "nodes": [
@@ -237,12 +237,14 @@
         {
           "location": "tabs/1.6",
           "sid": "s-6zwzkthktpq6c3c",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Tab",
           "status": "approved",
           "approval": {
-            "fingerprint": "0bde8f41545c356c899445dbed0d3ab9d8488de1ca73e9b8fd2c2fdf0590172a",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "c56ba2411ca689e58453322d88816904a9a27df78eeac19f2026cb9aa6836acb",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "A regular's tab as the saloon opens it.",
           "schema": {
@@ -267,12 +269,32 @@
           "identifiedBy": "regular",
           "refs": [
             {
+              "type": "refers-to",
+              "from": "s-sypqtqmjnaadg9g"
+            },
+            {
               "type": "constrains",
               "from": "s-t8zhcywbmp5rkbr"
             },
             {
               "type": "constrains",
               "from": "s-n7wmxj35vnsc9uk"
+            },
+            {
+              "type": "refers-to",
+              "from": "s-2896rux5emnnwpy"
+            },
+            {
+              "type": "refers-to",
+              "from": "s-ehcz87hd3ygcjtp"
+            },
+            {
+              "type": "refers-to",
+              "from": "s-gj3c6xu7mtvmgfm"
+            },
+            {
+              "type": "refers-to",
+              "from": "s-6dg6rvnzg7xmcm9"
             }
           ],
           "meta": {
@@ -292,12 +314,14 @@
         {
           "location": "tabs/1.7",
           "sid": "s-2896rux5emnnwpy",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Journal entry",
           "status": "approved",
           "approval": {
-            "fingerprint": "c35dc8e42d359e5e2f2ce975200750b487872b45e9856bbaa9d39c8ad0f87e4d",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "92501c68b763cd64ecd81bb2047fbcab490f926c0e80d881758bd36b058ffb94",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "One charge or repayment the tabs accepted.",
           "schema": {
@@ -335,6 +359,10 @@
           },
           "refs": [
             {
+              "type": "refers-to",
+              "to": "s-6zwzkthktpq6c3c"
+            },
+            {
               "type": "constrains",
               "from": "s-ghhractkb4sywee"
             },
@@ -364,12 +392,14 @@
         {
           "location": "tabs/1.8",
           "sid": "s-ehcz87hd3ygcjtp",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Charge",
           "status": "approved",
           "approval": {
-            "fingerprint": "1956aa7412dff3d2f9a97e009e8d00cddc266c34afe730643294f6cb02900c94",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "adeac6fca42f7491489759840b20f727133f1b63b4d6a886c1ce772b65d29594",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "A charge as it comes to the tabs.",
           "schema": {
@@ -393,6 +423,10 @@
           },
           "refs": [
             {
+              "type": "refers-to",
+              "to": "s-6zwzkthktpq6c3c"
+            },
+            {
               "type": "constrains",
               "from": "s-n7wmxj35vnsc9uk"
             }
@@ -414,12 +448,14 @@
         {
           "location": "tabs/1.9",
           "sid": "s-gj3c6xu7mtvmgfm",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Repayment",
           "status": "approved",
           "approval": {
-            "fingerprint": "3bc29761eda750af9c9642e706f0e67ffbea68db3151fa1ab29513ef5e7a6e3e",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "d776da573e8c247ed6e975df5be70e45072d2f19d1ec4a1632feec318a7cfff8",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "A repayment as it comes to the tabs.",
           "schema": {
@@ -443,6 +479,10 @@
           },
           "refs": [
             {
+              "type": "refers-to",
+              "to": "s-6zwzkthktpq6c3c"
+            },
+            {
               "type": "constrains",
               "from": "s-t2a2p5jjest399m"
             }
@@ -464,12 +504,14 @@
         {
           "location": "tabs/1.10",
           "sid": "s-6dg6rvnzg7xmcm9",
-          "kind": "RecordType",
+          "kind": "RecordFormat",
           "title": "Order",
           "status": "approved",
           "approval": {
-            "fingerprint": "9dbab01e8e25d99bfcd65766d5134273e9de64cd86ae8009ce60b48b80234a66",
-            "by": "vladimir.troyanenko@gmail.com"
+            "fingerprint": "a286e15fe49981789bda52f551d8f8976cfe74d0ce2dfd7aef1e6a4928ed9a8f",
+            "by": "vladimir.troyanenko@gmail.com",
+            "byReviewer": true,
+            "updatedAt": "2026-12-10T17:04:33Z"
           },
           "text": "A regular's order as it comes to the tabs.",
           "schema": {
@@ -495,6 +537,14 @@
             "unevaluatedProperties": false
           },
           "refs": [
+            {
+              "type": "refers-to",
+              "to": "s-6zwzkthktpq6c3c"
+            },
+            {
+              "type": "refers-to",
+              "to": "s-vugzkbduqu86uhr"
+            },
             {
               "type": "constrains",
               "from": "s-ghhractkb4sywee"

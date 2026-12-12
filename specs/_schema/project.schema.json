@@ -1,0 +1,25 @@
+{
+  "$comment": "The saloon's own kind of node and type of link: the format of the data records that a domain is given, keeps or outputs, and a link from such a format to each format that it refers to.",
+  "kinds": {
+    "RecordFormat": {
+      "needsCode": true,
+      "schema": {
+        "properties": {
+          "schema": {
+            "type": "object"
+          },
+          "identifiedBy": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "required": [
+          "schema"
+        ]
+      }
+    }
+  },
+  "linkTypes": [
+    "refers-to"
+  ]
+}

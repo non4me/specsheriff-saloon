@@ -1,6 +1,7 @@
 {
   "code": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "src/generated/*.json"
   ],
   "tests": [
     "test/**/*.test.ts"
@@ -16,12 +17,24 @@
       "name": "recordtype",
       "chosen": true,
       "by": "vladimir.troyanenko@gmail.com"
+    },
+    {
+      "name": "recordtype",
+      "chosen": false,
+      "by": "vladimir.troyanenko@gmail.com"
     }
   ],
   "approvalStatus": [
     {
       "status": "approved",
       "by": "vladimir.troyanenko@gmail.com"
+    }
+  ],
+  "generators": [
+    {
+      "rule": "s-gmdsv792bz2smf3",
+      "name": "records",
+      "command": "node tools/gen-records.mjs"
     }
   ]
 }
